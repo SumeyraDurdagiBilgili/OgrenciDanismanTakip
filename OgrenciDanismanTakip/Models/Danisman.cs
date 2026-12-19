@@ -7,15 +7,21 @@ public partial class Danisman
 {
     public int DanismanId { get; set; }
 
+    public int KullaniciId { get; set; }
+
+    public string Unvan { get; set; } = null!;
+
     public string AdSoyad { get; set; } = null!;
 
-    public string? Unvan { get; set; }
+    public string? OfisNo { get; set; }
 
-    public string? Bolum { get; set; }
+    public virtual ICollection<DanismanSlot> DanismanSlots { get; set; } = new List<DanismanSlot>();
 
-    public virtual ICollection<Ogrenci> Ogrencis { get; set; } = new List<Ogrenci>();
+    public virtual ICollection<GeriBildirim> GeriBildirims { get; set; } = new List<GeriBildirim>();
 
-    public virtual ICollection<ProjeRaporu> ProjeRaporus { get; set; } = new List<ProjeRaporu>();
+    public virtual Kullanici Kullanici { get; set; } = null!;
 
-    public virtual ICollection<Randevu> Randevus { get; set; } = new List<Randevu>();
+    public virtual ICollection<ProjeGorevi> ProjeGorevis { get; set; } = new List<ProjeGorevi>();
+
+    public virtual ICollection<ProjeGrubu> ProjeGrubus { get; set; } = new List<ProjeGrubu>();
 }
