@@ -1,0 +1,26 @@
+@{
+    ViewData["Title"] = "Gruplarım";
+    var gruplar = (Rows)ViewBag.Gruplar;
+    var uyeler = (Rows)ViewBag.Uyeler;
+}
+<h3>Sorumlu olduğum gruplar</h3>
+@if ((int)ViewBag.Bekleyen > 0)
+{
+    <div class="alert alert-warning">Yanıt bekleyen @ViewBag.Bekleyen randevu talebi var. <a asp-action="Randevular">Görüntüle</a></div>
+}
+@foreach (var g in gruplar)
+{
+    var gid = Convert.ToInt32(g["GrupID"]);
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5>@g["GrupAdi"]</h5>
+        <p>@g["ProjeBasligi"]</p>
+        <p class="text-muted">Üye: @g["UyeSayisi"] / 2 &nbsp; Görev: @g["GorevSayisi"] &nbsp; Tamamlanan: @g["Biten"]</p>
+        <ul>
+          @foreach (var u in uyeler.Where(x => Convert.ToInt32(x["GrupID"]) == gid))
+          { <li>@u["AdSoyad"] (@u["OgrenciNo"]) - @u["GrupRol"]</li> }
+        </ul>
+      </div>
+    </div>
+}
+@if (gruplar.Count == 0) { <p class="text-muted">Henüz size atanmış grup yok.</p> }

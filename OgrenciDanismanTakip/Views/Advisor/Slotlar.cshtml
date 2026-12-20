@@ -1,0 +1,18 @@
+@{
+    ViewData["Title"] = "Müsait Saatler";
+    var slotlar = (Rows)ViewBag.Slotlar;
+}
+<h3>Müsait görüşme saatleri</h3>
+<form asp-action="SlotEkle" method="post" class="row g-2 mb-4">
+  <div class="col-md-3"><input type="date" name="tarih" class="form-control" /></div>
+  <div class="col-md-2"><input type="time" name="baslangic" class="form-control" /></div>
+  <div class="col-md-2"><input type="time" name="bitis" class="form-control" /></div>
+  <div class="col-md-2"><button class="btn btn-primary">Saat ekle</button></div>
+</form>
+<table class="table table-sm w-75">
+  <tr><th>Tarih</th><th>Saat</th><th>Durum</th></tr>
+  @foreach (var s in slotlar)
+  {
+      <tr><td>@F.D(s["Tarih"])</td><td>@F.T(s["BaslangicSaati"])-@F.T(s["BitisSaati"])</td><td>@(F.B(s["DoluMu"]) ? "Dolu" : "Boş")</td></tr>
+  }
+</table>

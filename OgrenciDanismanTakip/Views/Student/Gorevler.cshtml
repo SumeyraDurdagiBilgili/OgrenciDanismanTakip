@@ -1,0 +1,52 @@
+@{
+    ViewData["Title"] = "Görevler";
+    var gorevler = (Rows)ViewBag.Gorevler;
+    var teslimler = (Rows)ViewBag.Teslimler;
+}
+<h3>Görevlerim</h3>
+@if (gorevler.Count == 0) { <p class="text-muted">Henüz atanmış görev yok.</p> }
+@foreach (var t in gorevler)
+{
+    var gid = Convert.ToInt32(t["GorevID"]);
+    var tl = teslimler.Where(x => Convert.ToInt32(x["GorevID"]) == gid).ToList();
+    var onayli = tl.Any(x => (string?)x["Durum"] == "Onaylandi");
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5 class="card-title">@t["Baslik"] <span class="badge bg-secondary">@t["Durum"]</span></h5>
+        <p>@t["Aciklama"]</p>
+        <p class="text-muted">Son teslim: @F.DT(t["SonTeslimTarihi"])</p>
+        @if (!onayli)
+        {
+            <form asp-action="GorevDurum" method="post" class="d-inline">
+              <input type="hidden" name="gorevId" value="@gid" />
+              <input type="hidden" name="durum" value="DevamEdiyor" />
+              <button class="btn btn-outline-secondary btn-sm">Üzerinde çalışıyorum</button>
+            </form>
+            <form asp-action="TeslimYukle" method="post" enctype="multipart/form-data" class="row g-2 mt-2">
+              <input type="hidden" name="gorevId" value="@gid" />
+              <div class="col-md-6"><input type="file" name="dosya" class="form-control" /></div>
+              <div class="col-md-3"><button class="btn btn-primary btn-sm">Teslim yükle</button></div>
+            </form>
+        }
+        else { <p class="text-success mb-0">Bu görevin teslimi onaylandı, değiştirilemez.</p> }
+        @if (tl.Count > 0)
+        {
+            <h6 class="mt-3">Teslim geçmişi</h6>
+            <table class="table table-sm">
+              <tr><th>Versiyon</th><th>Dosya</th><th>Tarih</th><th>Geç mi</th><th>Durum</th><th>Danışman geri bildirimi</th></tr>
+              @foreach (var x in tl)
+              {
+                  <tr>
+                    <td>v@(x["VersiyonNo"])</td>
+                    <td><a href="@x["DosyaYolu"]">indir</a></td>
+                    <td>@F.DT(x["TeslimTarihi"])</td>
+                    <td>@(F.B(x["GecTeslimMi"]) ? "Evet" : "Hayır")</td>
+                    <td>@x["Durum"]</td>
+                    <td>@x["Karar"] @x["Yorum"]</td>
+                  </tr>
+              }
+            </table>
+        }
+      </div>
+    </div>
+}

@@ -1,0 +1,30 @@
+@{
+    ViewData["Title"] = "Randevular";
+    var slotlar = (Rows)ViewBag.Slotlar;
+    var randevular = (Rows)ViewBag.Randevular;
+}
+<h3>Randevu talebi oluştur</h3>
+@if (slotlar.Count == 0)
+{
+    <p class="text-muted">Danışmanınızın şu an boş saati yok.</p>
+}
+else
+{
+    <form asp-action="RandevuTalep" method="post" class="row g-2 mb-4">
+      <div class="col-md-4">
+        <select name="slotId" class="form-select">
+          @foreach (var s in slotlar) { <option value="@s["SlotID"]">@F.D(s["Tarih"]) @F.T(s["BaslangicSaati"])-@F.T(s["BitisSaati"])</option> }
+        </select>
+      </div>
+      <div class="col-md-5"><input name="konu" class="form-control" placeholder="Görüşme konusu" /></div>
+      <div class="col-md-3"><button class="btn btn-primary">Talep gönder</button></div>
+    </form>
+}
+<h5>Taleplerim</h5>
+<table class="table table-sm">
+  <tr><th>Tarih</th><th>Saat</th><th>Konu</th><th>Durum</th><th>Görüşme notu</th></tr>
+  @foreach (var r in randevular)
+  {
+      <tr><td>@F.D(r["Tarih"])</td><td>@F.T(r["BaslangicSaati"])-@F.T(r["BitisSaati"])</td><td>@r["Konu"]</td><td>@r["Durum"]</td><td>@r["GorusmeNotu"]</td></tr>
+  }
+</table>

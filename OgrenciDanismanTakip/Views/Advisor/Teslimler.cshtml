@@ -1,0 +1,33 @@
+@{
+    ViewData["Title"] = "Teslimler";
+    var teslimler = (Rows)ViewBag.Teslimler;
+    var geri = (Rows)ViewBag.GeriBildirimler;
+}
+<h3>Öğrenci teslimleri</h3>
+<table class="table table-sm">
+  <tr><th>Grup</th><th>Görev</th><th>Versiyon</th><th>Dosya</th><th>Tarih</th><th>Geç</th><th>Durum</th><th>Değerlendir</th></tr>
+  @foreach (var x in teslimler)
+  {
+      var tid = x["TeslimID"];
+      <tr>
+        <td>@x["GrupAdi"]</td><td>@x["Baslik"]</td><td>v@(x["VersiyonNo"])</td>
+        <td><a href="@x["DosyaYolu"]">indir</a></td><td>@F.DT(x["TeslimTarihi"])</td>
+        <td>@(F.B(x["GecTeslimMi"]) ? "Evet" : "Hayır")</td><td>@x["Durum"]</td>
+        <td>
+          @if ((string?)x["Durum"] == "Beklemede")
+          {
+              <form asp-action="Degerlendir" method="post" class="d-flex gap-1">
+                <input type="hidden" name="teslimId" value="@tid" />
+                <input name="yorum" class="form-control form-control-sm" placeholder="Yorum" />
+                <button name="karar" value="Onayla" class="btn btn-success btn-sm">Onayla</button>
+                <button name="karar" value="Duzelt" class="btn btn-warning btn-sm">Düzeltme iste</button>
+              </form>
+          }
+        </td>
+      </tr>
+      foreach (var f in geri.Where(gb => Convert.ToInt32(gb["TeslimID"]) == Convert.ToInt32(tid)))
+      {
+          <tr class="table-light"><td colspan="8" class="small">↳ @F.DT(f["Tarih"]) - <b>@f["Karar"]</b>: @f["Yorum"]</td></tr>
+      }
+  }
+</table>

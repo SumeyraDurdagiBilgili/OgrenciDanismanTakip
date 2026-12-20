@@ -1,0 +1,18 @@
+@{
+    ViewData["Title"] = "Grup Oluştur";
+    var danismanlar = (Rows)ViewBag.Danismanlar;
+}
+<h3>Proje grubu oluştur</h3>
+<p class="text-muted">Bir grup en fazla 2 öğrenciden oluşur. Arkadaşınızı öğrenci numarasıyla ekleyebilirsiniz.</p>
+@if (ViewBag.Hata != null) { <div class="alert alert-danger">@ViewBag.Hata</div> }
+<form method="post" class="col-md-6">
+  <div class="mb-3"><label class="form-label">Grup adı</label><input name="grupAdi" class="form-control" /></div>
+  <div class="mb-3"><label class="form-label">Proje başlığı</label><input name="projeBasligi" class="form-control" /></div>
+  <div class="mb-3"><label class="form-label">Danışman</label>
+    <select name="danismanId" class="form-select">
+      @foreach (var d in danismanlar) { <option value="@d["DanismanID"]">@d["Unvan"] @d["AdSoyad"]</option> }
+    </select>
+  </div>
+  <div class="mb-3"><label class="form-label">Arkadaşınızın öğrenci numarası (isteğe bağlı)</label><input name="arkadasNo" class="form-control" /></div>
+  <button class="btn btn-primary">Grubu oluştur</button>
+</form>

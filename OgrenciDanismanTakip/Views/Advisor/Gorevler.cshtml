@@ -1,0 +1,25 @@
+@{
+    ViewData["Title"] = "Görevler";
+    var gruplar = (Rows)ViewBag.Gruplar;
+    var gorevler = (Rows)ViewBag.Gorevler;
+}
+<h3>Görev ata</h3>
+<form asp-action="GorevAta" method="post" class="row g-2 mb-4">
+  <div class="col-md-3">
+    <select name="grupId" class="form-select">
+      @foreach (var g in gruplar) { <option value="@g["GrupID"]">@g["GrupAdi"]</option> }
+    </select>
+  </div>
+  <div class="col-md-3"><input name="baslik" class="form-control" placeholder="Görev başlığı" /></div>
+  <div class="col-md-3"><input name="aciklama" class="form-control" placeholder="Açıklama" /></div>
+  <div class="col-md-2"><input type="datetime-local" name="sonTeslim" class="form-control" /></div>
+  <div class="col-md-1"><button class="btn btn-primary">Ata</button></div>
+</form>
+<h5>Atanan görevler ve ilerleme</h5>
+<table class="table table-sm">
+  <tr><th>Grup</th><th>Başlık</th><th>Açıklama</th><th>Son teslim</th><th>Durum</th></tr>
+  @foreach (var t in gorevler)
+  {
+      <tr><td>@t["GrupAdi"]</td><td>@t["Baslik"]</td><td>@t["Aciklama"]</td><td>@F.DT(t["SonTeslimTarihi"])</td><td>@t["Durum"]</td></tr>
+  }
+</table>

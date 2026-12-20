@@ -1,0 +1,16 @@
+@{
+    ViewData["Title"] = "Grubum";
+    var g = (Dictionary<string, object?>)ViewBag.Grup;
+    var uyeler = (Rows)ViewBag.Uyeler;
+}
+<h3>@g["GrupAdi"]</h3>
+<p><b>Proje:</b> @g["ProjeBasligi"]</p>
+<p><b>Danışman:</b> @g["Unvan"] @g["Danisman"] (Ofis: @g["OfisNo"])</p>
+<h5 class="mt-4">Grup üyeleri</h5>
+<table class="table table-sm w-50">
+  <tr><th>Ad Soyad</th><th>Öğrenci No</th><th>Rol</th></tr>
+  @foreach (var u in uyeler)
+  {
+      <tr><td>@u["AdSoyad"]</td><td>@u["OgrenciNo"]</td><td>@u["GrupRol"]</td></tr>
+  }
+</table>
